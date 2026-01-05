@@ -1,2 +1,2 @@
-<img src="_.png" />
-<img src="__.png" />
+<img src="img/_.png" />
+<img src="img/__.png" />
