@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head></head>
+<body>
+  <nav th:fragment="navbar"
+  class="fixed bottom-0 left-0 right-0 bg-black border-t border-neutral-800 z-50 md:top-0 md:bottom-auto md:left-0 md:right-auto md:h-screen md:w-[72px] lg:w-[244px] md:border-t-0 md:border-r">
+  <div
+  class="flex justify-around items-center h-12 md:flex-col md:h-full md:items-stretch md:justify-start md:pt-6 md:pb-5 md:px-3">
+  <a href="/" class="hidden md:flex items-center py-4 px-3 mb-4">
+  <span class="hidden lg:block text-xl text-white" style="font-family: 'Segoe Script', cursive;">Instagram</span>
+  <svg class="w-6 h-6 text-white lg:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+    stroke-width="2">
+    <rect x="2" y="2" width="20" height="20" rx="5" />
+    <circle cx="12" cy="12" r="4" />
+    <circle cx="18" cy="6" r="1.5" fill="currentColor" />
+  </svg>
+  </a>
+  <a href="/"
+  class="flex items-center justify-center p-3 text-white hover:bg-neutral-900 rounded-lg lg:justify-start lg:px-3 group md:mb-0.5">
+  <i data-lucide="home" class="w-6 h-6"></i>
+  <span class="hidden lg:block ml-4 group-hover:font-semibold">Home</span>
+  </a>
+  <a href="/search"
+  class="flex items-center justify-center p-3 text-white hover:bg-neutral-900 rounded-lg lg:justify-start lg:px-3 group md:mb-0.5">
+  <i data-lucide="search" class="w-6 h-6"></i>
+  <span class="hidden lg:block ml-4">Search</span>
+  </a>
+  <a href="/explore"
+  class="flex items-center justify-center p-3 text-white hover:bg-neutral-900 rounded-lg lg:justify-start lg:px-3 group md:mb-0.5">
+  <i data-lucide="compass" class="w-6 h-6"></i>
+  <span class="hidden lg:block ml-4">Explore</span>
+  </a>
+  <a href="/post/new"
+  class="flex items-center justify-center p-3 text-white hover:bg-neutral-900 rounded-lg lg:justify-start lg:px-3 group md:mb-0.5">
+  <i data-lucide="plus-square" class="w-6 h-6"></i>
+  <span class="hidden lg:block ml-4">Create</span>
+  </a>
+  <a href="/activity"
+  class="relative flex items-center justify-center p-3 text-white hover:bg-neutral-900 rounded-lg lg:justify-start lg:px-3 group md:mb-0.5">
+  <i data-lucide="heart" class="w-6 h-6"></i>
+  <span class="hidden lg:block ml-4">Notifications</span>
+  <span th:if="${unreadNotifications != null and unreadNotifications > 0}"
+    class="absolute top-2 right-2 lg:right-auto lg:left-7 w-2 h-2 bg-white rounded-full"></span>
+  </a>
+  <a th:href="@{/profile/{u}(u=${currentUser?.username ?: 'me'})}"
+  class="flex items-center justify-center p-3 text-white hover:bg-neutral-900 rounded-lg lg:justify-start lg:px-3 group md:mb-0.5">
+  <img th:if="${currentUser != null}" th:src="${currentUser.profilePicture}"
+    class="w-6 h-6 rounded-full object-cover ring-2 ring-transparent group-hover:ring-white" alt="Profile">
+  <i th:unless="${currentUser != null}" data-lucide="user" class="w-6 h-6"></i>
+  <span class="hidden lg:block ml-4">Profile</span>
+  </a>
+  <div class="hidden md:block md:flex-1"></div>
+  <a href="/saved"
+  class="hidden md:flex items-center justify-center p-3 text-white hover:bg-neutral-900 rounded-lg lg:justify-start lg:px-3 md:mb-0.5">
+  <i data-lucide="bookmark" class="w-6 h-6"></i>
+  <span class="hidden lg:block ml-4">Saved</span>
+  </a>
+  <a href="/settings"
+  class="hidden md:flex items-center justify-center p-3 text-white hover:bg-neutral-900 rounded-lg lg:justify-start lg:px-3">
+  <i data-lucide="menu" class="w-6 h-6"></i>
+  <span class="hidden lg:block ml-4">More</span>
+  </a>
+  </div>
+  </nav>
+</body>
+</html>

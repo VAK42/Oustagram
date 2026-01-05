@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notifications • Instagram</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+  * {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+  </style>
+</head>
+<body class="bg-black text-white min-h-screen">
+  <nav th:replace="~{fragments/nav :: navbar}"></nav>
+  <main class="pb-14 md:pb-0 md:ml-[72px] lg:ml-[244px] min-h-screen">
+  <div class="max-w-[600px] mx-auto px-4 py-4">
+  <h1 class="text-xl font-semibold mb-6">Notifications</h1>
+  <div th:if="${notifications.isEmpty()}" class="text-center py-16">
+  <i data-lucide="heart" class="w-16 h-16 mx-auto text-neutral-600 mb-4"></i>
+  <h2 class="text-xl font-semibold mb-2">Activity On Your Posts</h2>
+  <p class="text-neutral-500">When Someone Likes Your Posts, You'll See It Here.</p>
+  </div>
+  <div th:each="notif : ${notifications}" class="flex items-center justify-between py-3">
+  <div class="flex items-center gap-3 flex-1 min-w-0">
+    <a th:href="@{/profile/{u}(u=${notif.actor.username})}">
+    <img th:src="${notif.actor.profilePicture}" class="w-11 h-11 rounded-full object-cover flex-shrink-0"
+    th:alt="${notif.actor.username}">
+    </a>
+    <div class="flex-1 min-w-0 text-sm">
+    <a th:href="@{/profile/{u}(u=${notif.actor.username})}" class="font-semibold"
+    th:text="${notif.actor.username}"></a>
+    <span th:if="${notif.type == 'LIKE'}"> Liked Your Photo. </span>
+    <span th:if="${notif.type == 'FOLLOW'}"> Started Following You. </span>
+    <span class="text-neutral-500" th:text="${#temporals.format(notif.createdAt, 'd')}+'d'"></span>
+    </div>
+  </div>
+  <div class="flex-shrink-0 ml-3">
+    <a th:if="${notif.post != null}" th:href="@{/post/{id}(id=${notif.post.id})}">
+    <img th:src="${notif.post.imageUrl}" class="w-11 h-11 object-cover" alt="Post">
+    </a>
+    <button th:if="${notif.type == 'FOLLOW'}" th:onclick="|toggleFollow(${notif.actor.id}, this)|"
+    th:class="${followingMap.get(notif.actor.id)} ? 'bg-neutral-800' : 'bg-white text-black'"
+    class="px-4 py-1.5 rounded-lg font-semibold text-sm"
+    th:text="${followingMap.get(notif.actor.id)} ? 'Following' : 'Follow'"></button>
+  </div>
+  </div>
+  <div th:if="${hasNext}" class="text-center py-6">
+  <a th:href="@{/activity(page=${currentPage + 1})}" class="text-neutral-500 hover:text-white transition">Load
+    More</a>
+  </div>
+  </div>
+  </main>
+  <script>
+  lucide.createIcons();
+  async function toggleFollow(userId, btn) {
+  try {
+  const res = await fetch(`/api/follow/${userId}`, { method: 'POST' });
+  const data = await res.json();
+  btn.textContent = data.following ? 'Following' : 'Follow';
+  btn.classList.toggle('bg-white', !data.following);
+  btn.classList.toggle('text-black', !data.following);
+  btn.classList.toggle('bg-neutral-800', data.following);
+  } catch (e) { console.error(e); }
+  }
+  </script>
+</body>
+</html>

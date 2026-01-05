@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings • Instagram</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+  * {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+  </style>
+</head>
+<body class="bg-black text-white min-h-screen">
+  <nav th:replace="~{fragments/nav :: navbar}"></nav>
+  <main class="pb-14 md:pb-0 md:ml-[72px] lg:ml-[244px] min-h-screen">
+  <div class="max-w-[600px] mx-auto px-4 py-8">
+  <h1 class="text-xl font-semibold mb-6">Settings</h1>
+  <div class="bg-neutral-900 rounded-lg overflow-hidden divide-y divide-neutral-800">
+  <a href="/profile/edit" class="flex items-center justify-between p-4 hover:bg-neutral-800 transition">
+    <div class="flex items-center gap-4">
+    <i data-lucide="user" class="w-6 h-6"></i>
+    <span>Edit Profile</span>
+    </div>
+    <i data-lucide="chevron-right" class="w-5 h-5 text-neutral-500"></i>
+  </a>
+  <a href="/saved" class="flex items-center justify-between p-4 hover:bg-neutral-800 transition">
+    <div class="flex items-center gap-4">
+    <i data-lucide="bookmark" class="w-6 h-6"></i>
+    <span>Saved</span>
+    </div>
+    <i data-lucide="chevron-right" class="w-5 h-5 text-neutral-500"></i>
+  </a>
+  <a href="/activity" class="flex items-center justify-between p-4 hover:bg-neutral-800 transition">
+    <div class="flex items-center gap-4">
+    <i data-lucide="bell" class="w-6 h-6"></i>
+    <span>Notifications</span>
+    </div>
+    <i data-lucide="chevron-right" class="w-5 h-5 text-neutral-500"></i>
+  </a>
+  <div class="flex items-center justify-between p-4 hover:bg-neutral-800 transition cursor-pointer">
+    <div class="flex items-center gap-4">
+    <i data-lucide="lock" class="w-6 h-6"></i>
+    <span>Privacy</span>
+    </div>
+    <i data-lucide="chevron-right" class="w-5 h-5 text-neutral-500"></i>
+  </div>
+  <div class="flex items-center justify-between p-4 hover:bg-neutral-800 transition cursor-pointer">
+    <div class="flex items-center gap-4">
+    <i data-lucide="shield" class="w-6 h-6"></i>
+    <span>Security</span>
+    </div>
+    <i data-lucide="chevron-right" class="w-5 h-5 text-neutral-500"></i>
+  </div>
+  <div class="flex items-center justify-between p-4 hover:bg-neutral-800 transition cursor-pointer">
+    <div class="flex items-center gap-4">
+    <i data-lucide="help-circle" class="w-6 h-6"></i>
+    <span>Help</span>
+    </div>
+    <i data-lucide="chevron-right" class="w-5 h-5 text-neutral-500"></i>
+  </div>
+  <div class="flex items-center justify-between p-4 hover:bg-neutral-800 transition cursor-pointer">
+    <div class="flex items-center gap-4">
+    <i data-lucide="info" class="w-6 h-6"></i>
+    <span>About</span>
+    </div>
+    <i data-lucide="chevron-right" class="w-5 h-5 text-neutral-500"></i>
+  </div>
+  </div>
+  <div class="mt-6">
+  <form th:action="@{/logout}" method="post">
+    <button type="submit"
+    class="w-full text-center text-white font-semibold py-4 bg-neutral-900 rounded-lg hover:bg-neutral-800 transition">Log
+    Out</button>
+  </form>
+  </div>
+  <p class="text-center text-neutral-600 text-sm mt-8">Instagram Clone v1.0.0</p>
+  </div>
+  </main>
+  <script>lucide.createIcons();</script>
+</body>
+</html>

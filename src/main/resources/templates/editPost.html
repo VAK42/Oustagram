@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edit Post • Instagram</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+  * {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+  </style>
+</head>
+<body class="bg-black text-white min-h-screen">
+  <nav th:replace="~{fragments/nav :: navbar}"></nav>
+  <main class="pb-14 md:pb-0 md:ml-[72px] lg:ml-[244px] min-h-screen flex items-center justify-center p-4">
+  <div class="w-full max-w-[600px] bg-neutral-900 rounded-xl overflow-hidden">
+  <div class="flex items-center justify-between p-4 border-b border-neutral-800">
+  <a th:href="@{/post/{id}(id=${post.id})}" class="hover:opacity-70">Cancel</a>
+  <h1 class="font-semibold">Edit Info</h1>
+  <button form="editPostForm" type="submit"
+    class="text-white font-semibold hover:opacity-70 transition">Done</button>
+  </div>
+  <div class="p-4">
+  <img th:src="${post.imageUrl}" class="w-full aspect-square object-cover rounded-lg mb-4"
+    th:alt="${post.caption}">
+  <form id="editPostForm" th:action="@{/post/{id}/edit(id=${post.id})}" method="post" class="space-y-4">
+    <div class="space-y-1">
+    <label class="block text-sm text-neutral-500">Caption</label>
+    <textarea name="caption" rows="4" th:text="${post.caption}"
+    class="w-full px-4 py-3 bg-neutral-800 border border-neutral-700 rounded-lg focus:outline-none focus:border-neutral-500 resize-none"></textarea>
+    </div>
+    <div class="space-y-1">
+    <label class="block text-sm text-neutral-500">Location</label>
+    <div class="relative">
+    <i data-lucide="map-pin" class="w-5 h-5 absolute left-3 top-1/2 -translate-y-1/2 text-neutral-500"></i>
+    <input type="text" name="location" th:value="${post.location}" placeholder="Add Location"
+    class="w-full pl-10 pr-4 py-3 bg-neutral-800 border border-neutral-700 rounded-lg focus:outline-none focus:border-neutral-500">
+    </div>
+    </div>
+  </form>
+  </div>
+  </div>
+  </main>
+  <script>lucide.createIcons();</script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stories • Instagram</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+  .storyProgress {
+  height: 2px;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 2px;
+  overflow: hidden;
+  }
+  .storyProgressBar {
+  height: 100%;
+  background: white;
+  animation: progress 5s linear forwards;
+  }
+  @keyframes progress {
+  from {
+  width: 0;
+  }
+  to {
+  width: 100%;
+  }
+  }
+  </style>
+</head>
+<body class="bg-black min-h-screen">
+  <div class="fixed inset-0 flex items-center justify-center">
+  <a href="/" class="absolute top-4 left-4 z-20 p-2 text-white hover:opacity-70">
+  <i data-lucide="x" class="w-8 h-8"></i>
+  </a>
+  <a th:if="${prevUser}" th:href="@{/story/view/{u}(u=${prevUser})}"
+  class="absolute left-2 md:left-8 z-20 p-2 bg-white/10 backdrop-blur rounded-full hover:bg-white/20 transition">
+  <i data-lucide="chevron-left" class="w-6 h-6 text-white"></i>
+  </a>
+  <a th:if="${nextUser}" th:href="@{/story/view/{u}(u=${nextUser})}"
+  class="absolute right-2 md:right-8 z-20 p-2 bg-white/10 backdrop-blur rounded-full hover:bg-white/20 transition">
+  <i data-lucide="chevron-right" class="w-6 h-6 text-white"></i>
+  </a>
+  <div
+  class="relative w-full max-w-[420px] h-[95vh] max-h-[800px] bg-neutral-900 rounded-xl overflow-hidden shadow-2xl">
+  <div class="absolute top-0 left-0 right-0 z-10 px-2 pt-2 flex gap-1">
+  <div th:each="story, iter : ${stories}" class="storyProgress flex-1">
+    <div th:class="${iter.index == 0} ? 'storyProgressBar' : 'storyProgressBar'"
+    th:style="${iter.index == 0} ? '' : 'width: 0'"></div>
+  </div>
+  </div>
+  <div class="absolute top-6 left-0 right-0 z-10 px-4 flex items-center justify-between">
+  <a th:href="@{/profile/{u}(u=${storyUser.username})}" class="flex items-center gap-3">
+    <img th:src="${storyUser.profilePicture}" class="w-8 h-8 rounded-full object-cover ring-2 ring-white"
+    th:alt="${storyUser.username}">
+    <span class="text-white font-semibold text-sm" th:text="${storyUser.username}"></span>
+    <span class="text-white/60 text-xs" th:text="${#temporals.format(stories[0].createdAt, 'HH:mm')}"></span>
+  </a>
+  <button class="text-white">
+    <i data-lucide="more-horizontal" class="w-6 h-6"></i>
+  </button>
+  </div>
+  <img th:src="${stories[0].imageUrl}" class="w-full h-full object-cover" alt="Story">
+  <div class="absolute bottom-0 left-0 right-0 p-4 bg-black/40">
+  <div class="flex items-center gap-4">
+    <input type="text" placeholder="Send Message"
+    class="flex-1 bg-transparent border border-white/40 rounded-full px-4 py-2.5 text-white text-sm placeholder-white/60 focus:outline-none focus:border-white">
+    <button class="text-white hover:opacity-70">
+    <i data-lucide="heart" class="w-7 h-7"></i>
+    </button>
+    <button class="text-white hover:opacity-70">
+    <i data-lucide="send" class="w-7 h-7"></i>
+    </button>
+  </div>
+  </div>
+  </div>
+  </div>
+  <script>
+  lucide.createIcons();
+  setTimeout(() => {
+  const next = document.querySelector('a[href*="story/view"]');
+  if (next) next.click();
+  else window.location.href = '/';
+  }, 5000);
+  </script>
+</body>
+</html>

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title th:text="${profileUser.username} + ' • Instagram'">Profile</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+  * {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+  .storyRing {
+  border: 2px solid white;
+  border-radius: 50%;
+  padding: 2px;
+  }
+  </style>
+</head>
+<body class="bg-black text-white min-h-screen">
+  <nav th:replace="~{fragments/nav :: navbar}"></nav>
+  <main class="pb-14 md:pb-0 md:ml-[72px] lg:ml-[244px] min-h-screen">
+  <div class="max-w-[935px] mx-auto px-4 py-8">
+  <div class="flex items-start gap-8 md:gap-20 mb-10">
+  <div class="flex-shrink-0">
+    <div th:class="${hasActiveStory} ? 'storyRing' : ''">
+    <img th:src="${profileUser.profilePicture}"
+    class="w-20 h-20 md:w-36 md:h-36 rounded-full object-cover border-4 border-black"
+    th:alt="${profileUser.username}">
+    </div>
+  </div>
+  <div class="flex-1 pt-2">
+    <div class="flex flex-wrap items-center gap-4 mb-5">
+    <h1 class="text-xl font-normal" th:text="${profileUser.username}"></h1>
+    <i th:if="${profileUser.isVerified}" data-lucide="badge-check" class="w-5 h-5 text-white fill-white"></i>
+    <div th:if="${isOwnProfile}" class="flex gap-2">
+    <a href="/profile/edit"
+    class="bg-neutral-800 hover:bg-neutral-700 px-4 py-1.5 rounded-lg font-semibold text-sm transition">Edit
+    Profile</a>
+    <a href="/settings" class="bg-neutral-800 hover:bg-neutral-700 p-2 rounded-lg transition">
+    <i data-lucide="settings" class="w-5 h-5"></i>
+    </a>
+    </div>
+    <div th:unless="${isOwnProfile}" class="flex gap-2">
+    <button th:onclick="|toggleFollow(${profileUser.id}, this)|"
+    th:class="${isFollowing} ? 'bg-neutral-800 text-white' : 'bg-white text-black'"
+    class="px-6 py-1.5 rounded-lg font-semibold text-sm transition"
+    th:text="${isFollowing} ? 'Following' : 'Follow'"></button>
+    <button
+    class="bg-neutral-800 hover:bg-neutral-700 px-4 py-1.5 rounded-lg font-semibold text-sm transition">Message</button>
+    </div>
+    </div>
+    <div class="flex gap-10 mb-5">
+    <div><span class="font-semibold" th:text="${postsCount}"></span> <span class="text-neutral-400">posts</span>
+    </div>
+    <a th:href="@{/profile/{u}/followers(u=${profileUser.username})}" class="hover:opacity-70">
+    <span class="font-semibold" th:text="${followersCount}"></span> <span
+    class="text-neutral-400">followers</span>
+    </a>
+    <a th:href="@{/profile/{u}/following(u=${profileUser.username})}" class="hover:opacity-70">
+    <span class="font-semibold" th:text="${followingCount}"></span> <span
+    class="text-neutral-400">following</span>
+    </a>
+    </div>
+    <div>
+    <p class="font-semibold" th:text="${profileUser.fullName}"></p>
+    <p th:if="${profileUser.bio}" class="whitespace-pre-wrap text-sm mt-1" th:text="${profileUser.bio}"></p>
+    <a th:if="${profileUser.website}" th:href="${profileUser.website}"
+    class="text-white font-semibold text-sm underline mt-1 inline-block" target="_blank"
+    th:text="${profileUser.website}"></a>
+    </div>
+  </div>
+  </div>
+  <div th:if="${highlights != null and not #lists.isEmpty(highlights)}"
+  class="flex gap-5 mb-10 overflow-x-auto pb-2">
+  <div th:each="highlight : ${highlights}" class="flex flex-col items-center gap-2 flex-shrink-0">
+    <div
+    class="w-20 h-20 rounded-full border border-neutral-700 flex items-center justify-center bg-neutral-900 overflow-hidden">
+    <img th:src="${highlight.coverImage}" class="w-full h-full object-cover" th:alt="${highlight.title}">
+    </div>
+    <span class="text-xs" th:text="${highlight.title}"></span>
+  </div>
+  </div>
+  <div class="border-t border-neutral-800">
+  <div class="flex justify-center gap-12 py-3">
+    <button class="flex items-center gap-2 text-xs uppercase font-semibold border-t border-white -mt-px pt-3">
+    <i data-lucide="grid-3x3" class="w-4 h-4"></i>
+    <span class="hidden md:inline">Posts</span>
+    </button>
+    <button class="flex items-center gap-2 text-xs uppercase text-neutral-500 pt-3">
+    <i data-lucide="play-square" class="w-4 h-4"></i>
+    <span class="hidden md:inline">Reels</span>
+    </button>
+    <a th:if="${isOwnProfile}" href="/saved"
+    class="flex items-center gap-2 text-xs uppercase text-neutral-500 pt-3">
+    <i data-lucide="bookmark" class="w-4 h-4"></i>
+    <span class="hidden md:inline">Saved</span>
+    </a>
+    <button class="flex items-center gap-2 text-xs uppercase text-neutral-500 pt-3">
+    <i data-lucide="user-square" class="w-4 h-4"></i>
+    <span class="hidden md:inline">Tagged</span>
+    </button>
+  </div>
+  </div>
+  <div th:if="${#lists.isEmpty(posts)}" class="text-center py-16">
+  <div class="w-20 h-20 mx-auto rounded-full border-2 border-white flex items-center justify-center mb-4">
+    <i data-lucide="camera" class="w-10 h-10"></i>
+  </div>
+  <h2 class="text-3xl font-light mb-2">Share Photos</h2>
+  <p class="text-neutral-500">When You Share Photos, They Will Appear On Your Profile.</p>
+  </div>
+  <div class="grid grid-cols-3 gap-1">
+  <a th:each="post : ${posts}" th:href="@{/post/{id}(id=${post.id})}" class="relative group aspect-square">
+    <img th:src="${post.imageUrl}" class="w-full h-full object-cover" th:alt="${post.caption}">
+    <div
+    class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition flex items-center justify-center gap-6">
+    <div class="flex items-center gap-2">
+    <i data-lucide="heart" class="w-5 h-5 fill-white"></i>
+    <span class="font-semibold" th:text="${likeCounts.get(post.id)}"></span>
+    </div>
+    <div class="flex items-center gap-2">
+    <i data-lucide="message-circle" class="w-5 h-5 fill-white"></i>
+    <span class="font-semibold">0</span>
+    </div>
+    </div>
+  </a>
+  </div>
+  </div>
+  </main>
+  <script>
+  lucide.createIcons();
+  async function toggleFollow(userId, btn) {
+  try {
+  const res = await fetch(`/api/follow/${userId}`, { method: 'POST' });
+  const data = await res.json();
+  if (data.following) {
+    btn.textContent = 'Following';
+    btn.classList.remove('bg-white', 'text-black');
+    btn.classList.add('bg-neutral-800', 'text-white');
+  } else {
+    btn.textContent = 'Follow';
+    btn.classList.add('bg-white', 'text-black');
+    btn.classList.remove('bg-neutral-800', 'text-white');
+  }
+  } catch (e) { console.error(e); }
+  }
+  </script>
+</body>
+</html>

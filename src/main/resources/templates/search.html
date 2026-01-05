@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Search • Instagram</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+  * {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+  </style>
+</head>
+<body class="bg-black text-white min-h-screen">
+  <nav th:replace="~{fragments/nav :: navbar}"></nav>
+  <main class="pb-14 md:pb-0 md:ml-[72px] lg:ml-[244px] min-h-screen">
+  <div class="max-w-[600px] mx-auto px-4 py-4">
+  <form th:action="@{/search}" method="get" class="mb-6">
+  <div class="relative">
+    <i data-lucide="search" class="w-5 h-5 absolute left-4 top-1/2 -translate-y-1/2 text-neutral-500"></i>
+    <input type="text" name="q" th:value="${query}" placeholder="Search"
+    class="w-full pl-12 pr-4 py-3 bg-neutral-800 rounded-lg focus:outline-none focus:bg-neutral-700 text-sm placeholder-neutral-500 transition">
+  </div>
+  </form>
+  <div th:if="${query != null and results != null}">
+  <h2 class="font-semibold mb-4 text-neutral-400 text-sm">Results</h2>
+  <div th:if="${#lists.isEmpty(results)}" class="text-center py-16">
+    <i data-lucide="user-x" class="w-16 h-16 mx-auto text-neutral-600 mb-4"></i>
+    <p class="text-neutral-500">No Results Found</p>
+  </div>
+  <div th:unless="${#lists.isEmpty(results)}">
+    <div th:each="user : ${results}" class="flex items-center justify-between py-3">
+    <a th:href="@{/profile/{u}(u=${user.username})}" class="flex items-center gap-3">
+    <img th:src="${user.profilePicture}" class="w-12 h-12 rounded-full object-cover"
+    th:alt="${user.username}">
+    <div>
+    <div class="flex items-center gap-1">
+      <span class="font-semibold" th:text="${user.username}"></span>
+      <i th:if="${user.isVerified}" data-lucide="badge-check" class="w-4 h-4 text-white fill-white"></i>
+    </div>
+    <p class="text-neutral-500 text-sm" th:text="${user.fullName}"></p>
+    </div>
+    </a>
+    <button th:if="${user.id != currentUser.id}" th:onclick="|toggleFollow(${user.id}, this)|"
+    th:class="${followingMap.get(user.id)} ? 'bg-neutral-800' : 'bg-white text-black'"
+    class="px-5 py-1.5 rounded-lg font-semibold text-sm transition"
+    th:text="${followingMap.get(user.id)} ? 'Following' : 'Follow'"></button>
+    </div>
+  </div>
+  </div>
+  <div th:if="${query == null}" class="text-center py-16">
+  <i data-lucide="search" class="w-16 h-16 mx-auto text-neutral-600 mb-4"></i>
+  <p class="text-neutral-500">Search For Users</p>
+  </div>
+  </div>
+  </main>
+  <script>
+  lucide.createIcons();
+  async function toggleFollow(userId, btn) {
+  try {
+  const res = await fetch(`/api/follow/${userId}`, { method: 'POST' });
+  const data = await res.json();
+  btn.textContent = data.following ? 'Following' : 'Follow';
+  btn.classList.toggle('bg-white', !data.following);
+  btn.classList.toggle('text-black', !data.following);
+  btn.classList.toggle('bg-neutral-800', data.following);
+  } catch (e) { console.error(e); }
+  }
+  </script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title th:text="${title} + ' • Instagram'">User List</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+  * {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+  </style>
+</head>
+<body class="bg-black text-white min-h-screen">
+  <nav th:replace="~{fragments/nav :: navbar}"></nav>
+  <main class="pb-14 md:pb-0 md:ml-[72px] lg:ml-[244px] min-h-screen">
+  <div class="max-w-[600px] mx-auto px-4 py-4">
+  <div class="flex items-center gap-4 mb-6">
+  <a th:href="@{/profile/{u}(u=${profileUser.username})}" class="hover:opacity-70">
+    <i data-lucide="arrow-left" class="w-6 h-6"></i>
+  </a>
+  <div>
+    <p class="font-semibold" th:text="${profileUser.username}"></p>
+    <h1 class="text-xl font-semibold" th:text="${title}"></h1>
+  </div>
+  </div>
+  <div th:if="${users.isEmpty()}" class="text-center py-16">
+  <i data-lucide="users" class="w-16 h-16 mx-auto text-neutral-600 mb-4"></i>
+  <p class="text-neutral-500" th:text="${title == 'Followers'} ? 'No Followers Yet' : 'Not Following Anyone Yet'">
+  </p>
+  </div>
+  <div th:each="user : ${users}" class="flex items-center justify-between py-3">
+  <a th:href="@{/profile/{u}(u=${user.username})}" class="flex items-center gap-3">
+    <img th:src="${user.profilePicture}" class="w-12 h-12 rounded-full object-cover" th:alt="${user.username}">
+    <div>
+    <div class="flex items-center gap-1">
+    <span class="font-semibold" th:text="${user.username}"></span>
+    <i th:if="${user.isVerified}" data-lucide="badge-check" class="w-4 h-4 text-white fill-white"></i>
+    </div>
+    <p class="text-neutral-500 text-sm" th:text="${user.fullName}"></p>
+    </div>
+  </a>
+  <button th:if="${user.id != currentUser.id}" th:onclick="|toggleFollow(${user.id}, this)|"
+    th:class="${followingMap.get(user.id)} ? 'bg-neutral-800' : 'bg-white text-black'"
+    class="px-5 py-1.5 rounded-lg font-semibold text-sm transition"
+    th:text="${followingMap.get(user.id)} ? 'Following' : 'Follow'"></button>
+  </div>
+  </div>
+  </main>
+  <script>
+  lucide.createIcons();
+  async function toggleFollow(userId, btn) {
+  try {
+  const res = await fetch(`/api/follow/${userId}`, { method: 'POST' });
+  const data = await res.json();
+  btn.textContent = data.following ? 'Following' : 'Follow';
+  btn.classList.toggle('bg-white', !data.following);
+  btn.classList.toggle('text-black', !data.following);
+  btn.classList.toggle('bg-neutral-800', data.following);
+  } catch (e) { console.error(e); }
+  }
+  </script>
+</body>
+</html>

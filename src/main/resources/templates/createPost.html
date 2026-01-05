@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create New Post • Instagram</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+  * {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+  </style>
+</head>
+<body class="bg-black text-white min-h-screen">
+  <nav th:replace="~{fragments/nav :: navbar}"></nav>
+  <main class="pb-14 md:pb-0 md:ml-[72px] lg:ml-[244px] min-h-screen flex items-center justify-center p-4">
+  <div class="w-full max-w-[600px] bg-neutral-900 rounded-xl overflow-hidden">
+  <div class="flex items-center justify-between p-4 border-b border-neutral-800">
+  <a href="/" class="hover:opacity-70">
+    <i data-lucide="arrow-left" class="w-6 h-6"></i>
+  </a>
+  <h1 class="font-semibold">Create New Post</h1>
+  <button form="createPostForm" type="submit"
+    class="text-white font-semibold hover:opacity-70 transition">Share</button>
+  </div>
+  <form id="createPostForm" th:action="@{/post/new}" method="post">
+  <div id="imagePreview" class="hidden aspect-square bg-neutral-800">
+    <img id="previewImg" class="w-full h-full object-contain" alt="Preview">
+  </div>
+  <div id="uploadArea" class="aspect-square flex flex-col items-center justify-center gap-4 bg-neutral-800">
+    <i data-lucide="image" class="w-20 h-20 text-neutral-600"></i>
+    <p class="text-xl">Drag Photos And Videos Here</p>
+    <input type="url" name="imageUrl" id="imageUrlInput" placeholder="Or Paste Image URL Here"
+    class="w-64 px-4 py-2 bg-neutral-700 border border-neutral-600 rounded-lg text-sm text-center focus:outline-none focus:border-neutral-400"
+    required>
+  </div>
+  <div class="p-4 border-t border-neutral-800">
+    <div class="flex items-start gap-3 mb-4">
+    <img th:src="${currentUser.profilePicture}" class="w-8 h-8 rounded-full object-cover" alt="Profile">
+    <textarea name="caption" rows="4" placeholder="Write A Caption..."
+    class="flex-1 bg-transparent text-sm resize-none focus:outline-none placeholder-neutral-500"></textarea>
+    </div>
+    <div class="space-y-3">
+    <div class="flex items-center justify-between py-3 border-t border-neutral-800">
+    <div class="flex items-center gap-2">
+    <i data-lucide="map-pin" class="w-5 h-5 text-neutral-500"></i>
+    <input type="text" name="location" placeholder="Add Location"
+      class="bg-transparent text-sm focus:outline-none placeholder-neutral-500">
+    </div>
+    <i data-lucide="chevron-right" class="w-5 h-5 text-neutral-500"></i>
+    </div>
+    </div>
+  </div>
+  </form>
+  </div>
+  </main>
+  <script>
+  lucide.createIcons();
+  document.getElementById('imageUrlInput').addEventListener('input', function (e) {
+  const preview = document.getElementById('imagePreview');
+  const upload = document.getElementById('uploadArea');
+  const img = document.getElementById('previewImg');
+  if (e.target.value) {
+  img.src = e.target.value;
+  img.onload = () => { preview.classList.remove('hidden'); upload.classList.add('hidden'); };
+  img.onerror = () => { preview.classList.add('hidden'); upload.classList.remove('hidden'); };
+  } else {
+  preview.classList.add('hidden');
+  upload.classList.remove('hidden');
+  }
+  });
+  </script>
+</body>
+</html>

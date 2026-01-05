@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add Story • Instagram</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+  * {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+  </style>
+</head>
+<body class="bg-black text-white min-h-screen">
+  <nav th:replace="~{fragments/nav :: navbar}"></nav>
+  <main class="pb-14 md:pb-0 md:ml-[72px] lg:ml-[244px] min-h-screen flex items-center justify-center p-4">
+  <div class="w-full max-w-[400px] bg-neutral-900 rounded-xl overflow-hidden">
+  <div class="flex items-center justify-between p-4 border-b border-neutral-800">
+  <a href="/" class="hover:opacity-70">
+    <i data-lucide="x" class="w-6 h-6"></i>
+  </a>
+  <h1 class="font-semibold">Add To Story</h1>
+  <button form="createStoryForm" type="submit"
+    class="text-white font-semibold hover:opacity-70 transition">Share</button>
+  </div>
+  <form id="createStoryForm" th:action="@{/story/new}" method="post">
+  <div id="imagePreview" class="hidden aspect-[9/16] max-h-[500px] bg-neutral-800">
+    <img id="previewImg" class="w-full h-full object-contain" alt="Preview">
+  </div>
+  <div id="uploadArea"
+    class="aspect-[9/16] max-h-[500px] flex flex-col items-center justify-center gap-4 bg-neutral-800">
+    <i data-lucide="image" class="w-16 h-16 text-neutral-600"></i>
+    <p class="text-lg">Add To Your Story</p>
+    <input type="url" name="imageUrl" id="imageUrlInput" placeholder="Paste Image URL"
+    class="w-48 px-4 py-2 bg-neutral-700 border border-neutral-600 rounded-lg text-sm text-center focus:outline-none focus:border-neutral-400"
+    required>
+    <p class="text-xs text-neutral-500">Your Story Disappears After 24 Hours</p>
+  </div>
+  </form>
+  </div>
+  </main>
+  <script>
+  lucide.createIcons();
+  document.getElementById('imageUrlInput').addEventListener('input', function (e) {
+  const preview = document.getElementById('imagePreview');
+  const upload = document.getElementById('uploadArea');
+  const img = document.getElementById('previewImg');
+  if (e.target.value) {
+  img.src = e.target.value;
+  img.onload = () => { preview.classList.remove('hidden'); upload.classList.add('hidden'); };
+  img.onerror = () => { preview.classList.add('hidden'); upload.classList.remove('hidden'); };
+  } else {
+  preview.classList.add('hidden');
+  upload.classList.remove('hidden');
+  }
+  });
+  </script>
+</body>
+</html>
